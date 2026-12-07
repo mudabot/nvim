@@ -11,7 +11,7 @@ opt.sidescrolloff = 8
 opt.wrap = false
 opt.list = true
 opt.listchars = { tab = "» ", trail = "·", nbsp = "␣" }
-opt.fillchars = { eob = " " }
+opt.fillchars = { eob = " ", fold = " ", diff = "╱", msgsep = "‾" }
 opt.guicursor = {
   "n-v-c:block-Cursor/lCursor",
   "i-ci:ver25-Cursor/lCursor",
