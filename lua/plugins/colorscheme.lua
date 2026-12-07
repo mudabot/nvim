@@ -95,7 +95,7 @@ return {
 
   -- Helper: keymaps to switch colorschemes
   {
-    "nvim-telescope/telescope.nvim",
+    "catppuccin/nvim",
     keys = {
       {
         "<leader>ct",

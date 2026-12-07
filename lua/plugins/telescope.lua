@@ -4,15 +4,8 @@ return {
     cmd = "Telescope",
     dependencies = {
       "nvim-lua/plenary.nvim",
-      "nvim-telescope/telescope-fzf-native.nvim",
+      { "nvim-telescope/telescope-fzf-native.nvim", build = "make" },
     },
-    build = function()
-      pcall(vim.fn.system, {
-        "make",
-        "-C",
-        vim.fn.stdpath("data") .. "/lazy/telescope-fzf-native.nvim",
-      })
-    end,
     keys = {
       {
         "<leader>ff",
