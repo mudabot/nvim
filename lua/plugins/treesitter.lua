@@ -2,7 +2,7 @@ return {
   {
     "nvim-treesitter/nvim-treesitter",
 
-    event = { "BufReadPost", "BufNewFile" },
+    lazy = false,
 
     build = ":TSUpdate",
 
