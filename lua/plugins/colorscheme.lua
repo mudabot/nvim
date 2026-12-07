@@ -62,7 +62,7 @@ return {
 
   -- Optional: Gruvbox
   {
-    "ellisonleo/gruvbox.nvim",
+    "ellisonleao/gruvbox.nvim",
     lazy = true,
     config = function()
       require("gruvbox").setup({
