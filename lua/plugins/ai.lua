@@ -1,7 +1,9 @@
 return {
   {
     "olimorris/codecompanion.nvim",
-    cmd = { "CodeCompanion", "CodeCompanionChat", "CodeCompanionActions", "CodeCompanionToggle" },
+    -- Uncomment if `nvim --version` is below 0.12:
+    -- version = "^19.0.0",
+    cmd = { "CodeCompanion", "CodeCompanionChat", "CodeCompanionActions" },
     keys = {
       { "<leader>cc", "<cmd>CodeCompanionChat Toggle<CR>", mode = { "n", "v" }, desc = "Toggle Gemini Chat" },
       { "<leader>ca", "<cmd>CodeCompanionActions<CR>", mode = { "n", "v" }, desc = "Gemini Actions" },
@@ -14,11 +16,13 @@ return {
     },
     opts = {
       adapters = {
-        gemini_code_assist = function()
-          return require("codecompanion.adapters").extend("gemini-code-assist", {})
-        end,
+        http = {
+          gemini_code_assist = function()
+            return require("codecompanion.adapters").extend("gemini-code-assist", {})
+          end,
+        },
       },
-      strategies = {
+      interactions = {
         chat = { adapter = "gemini_code_assist" },
         inline = { adapter = "gemini_code_assist" },
       },
