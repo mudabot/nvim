@@ -1,91 +1,35 @@
-# Neovim Config
+# Neovim Configuration
 
-My personal Neovim setup, managed with [lazy.nvim](https://github.com/folke/lazy.nvim).
-It includes GitHub Copilot inline suggestions and Copilot Chat, and it is designed to be
-restored quickly on a fresh machine.
+A modern, transparent Neovim (`v0.12+`) setup managed with `lazy.nvim`, built around a clean UI, native LSP + `blink.cmp` completion, and GitHub Copilot integration.
 
-## Features
+[assets/dashboard.png]
 
-- Plugin management with `lazy.nvim` (lazy-loaded, lockfile for reproducible installs)
-- GitHub Copilot ghost-text suggestions via `copilot.vim`
-- Copilot Chat via `CopilotChat.nvim` (works on the free plan with Auto model selection)
-- Status line with mode, git, file info and a clock
-- Dark theme to match the terminal (Catppuccin Mocha)
+## Highlights
 
-## Requirements
+- **Plugin Manager:** `lazy.nvim`
+- **UI & Aesthetics:**
+  - `catppuccin/nvim` (Mocha, transparent background) with quick theme switching (`tokyonight`, `gruvbox`, `kanagawa`)
+  - `snacks.nvim` (dashboard, indent guides, notifier, statuscolumn)
+  - `noice.nvim`, `lualine.nvim`, `incline.nvim`, and `render-markdown.nvim`
+- **LSP, Completion & Formatting:**
+  - `nvim-lspconfig` + `mason.nvim` + `mason-lspconfig.nvim` (`lua_ls`, `pyright`, `bashls`, `jsonls`, `yamlls`)
+  - `blink.cmp` + `friendly-snippets` + `lazydev.nvim`
+  - `conform.nvim` (`stylua`, `black`, `isort`, `prettier`, `shfmt`)
+- **Navigation & Syntax:** `telescope.nvim` (`fzf-native`), `nvim-treesitter`, `gitsigns.nvim`
+- **AI Assistant:** `github/copilot.vim` (inline suggestions) + `CopilotC-Nvim/CopilotChat.nvim`
 
-- Neovim 0.10 or newer
-- Git
-- `make` and a C compiler (needed to build CopilotChat's `tiktoken` step)
-- A [Nerd Font](https://www.nerdfonts.com/) in your terminal for icons
-- A GitHub account with Copilot enabled (the free plan works)
-- Node.js, which `copilot.vim` needs for its language server
+## Keymaps
 
-On Debian/Ubuntu-based systems:
+| Keymap | Mode | Action |
+| :--- | :--- | :--- |
+| `<leader>cc` | `n` / `v` | Toggle Copilot Chat (`CopilotChatToggle`) |
+| `<C-l>` | `i` | Accept Copilot inline suggestion |
+| `<leader>ct` | `n` | Change Colorscheme |
+| `<leader>cf` | `n` / `v` | Format Buffer |
+| `<leader>ca` | `n` | Code Action |
+| `gd` / `gr` / `gI` | `n` | Go to Definition / References / Implementation |
+| `K` / `<leader>rn` | `n` | Hover Docs / Rename Symbol |
 
-```bash
-sudo apt update
-sudo apt install -y git make gcc curl unzip nodejs npm neovim
-```
+## Copilot Setup
 
-## Installation
-
-Back up any existing config, then clone this repo:
-
-```bash
-mv ~/.config/nvim ~/.config/nvim.bak 2>/dev/null
-git clone https://github.com/mudabot/nvim.git ~/.config/nvim
-nvim
-```
-
-On first launch, `lazy.nvim` installs all plugins automatically. Restart Neovim
-once it finishes.
-
-## GitHub Copilot setup
-
-1. Open Neovim and run `:Copilot auth`, then complete the login in your browser.
-2. Run `:CopilotChatModels`. On the free plan only **Auto** is available, which is fine.
-3. If chat shows `Model not found`, update the plugin with `:Lazy update CopilotChat.nvim`,
-   restart Neovim and run `:CopilotChatReset`.
-
-### Keybindings
-
-| Key | Mode | Action |
-|---|---|---|
-| `<leader>cc` | normal, visual | Toggle Copilot Chat |
-| `<Tab>` | insert | Accept ghost-text suggestion in normal buffers; complete in the chat prompt |
-| `<C-j>` | insert | Accept Copilot suggestion (backup key) |
-| `<C-s>` | insert (chat) | Send message |
-| `<CR>` | normal (chat) | Send message |
-| `g?` | normal (chat) | Show chat help |
-
-Useful commands: `:CopilotChat`, `:CopilotChatModels`, `:CopilotChatReset`, `:CopilotChatDebugInfo`.
-
-## Terminal theme
-
-The Neovim colors are meant to match a Catppuccin Mocha terminal. For a matching prompt,
-install [Starship](https://starship.rs/) and use its Catppuccin preset.
-
-## Structure
-
-```
-~/.config/nvim
-├── init.lua          # entry point, bootstraps lazy.nvim and loads settings
-├── lazy-lock.json    # pinned plugin versions
-└── lua/
-    └── plugins/      # one file per plugin or group of plugins
-```
-
-## Troubleshooting
-
-| Problem | Fix |
-|---|---|
-| No reply in chat | Send with `<CR>` in normal mode or `<C-s>` in insert mode |
-| `Model not found` | Remove any hard-coded `model` option, update the plugin, run `:CopilotChatReset` |
-| Tab does not accept suggestions | Run `:verbose imap <Tab>` to find which plugin owns the key |
-| `tiktoken` build fails | Install `make` and `gcc`, then run `:Lazy build CopilotChat.nvim` |
-| Missing icons | Install a Nerd Font and select it in your terminal |
-
-## License
-
-Personal configuration, use and adapt it however you like.
+Run `:Copilot auth` inside Neovim to sign in with your GitHub account.
