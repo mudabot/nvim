@@ -4,7 +4,7 @@ A modern, transparent Neovim (`v0.12+`) configuration managed with `lazy.nvim`, 
 
 ## Preview
 
-[assets/dashboard.png]
+![Preview](assets/dashboard.png)
 
 ## Linux Dependencies
 
