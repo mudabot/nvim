@@ -13,6 +13,7 @@ A modern, transparent Neovim (`v0.12+`) configuration managed with `lazy.nvim`, 
 - **Language Runtimes (for Mason LSPs & formatters):** `nodejs`, `npm`, `python3` (with `pip`/`venv`)
 - **Terminal Font:** Any [Nerd Font](https://www.nerdfonts.com/) (used for statusline, dashboard, and file icons)
 
+
 ### Install Dependencies
 
 **Ubuntu / Debian:**

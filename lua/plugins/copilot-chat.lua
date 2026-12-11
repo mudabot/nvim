@@ -7,5 +7,10 @@ return {
   keys = {
     { "<leader>cc", "<cmd>CopilotChatToggle<CR>", mode = { "n", "v" }, desc = "Toggle Copilot Chat" },
   },
-  opts = {},
+  opts = {
+      window = {
+        layout = "vertical",
+        width = 0.25,
+      },
+      model = "auto",},
 }

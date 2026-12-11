@@ -84,3 +84,5 @@ end, { desc = "Git log" })
 -- map("n", "<leader>gg", function()
 --   require("lazygit").open()
 -- end, { desc = "LazyGit" })
+
+vim.keymap.set("n", "<leader>h", function() Snacks.dashboard() end, { desc = "Dashboard" })
